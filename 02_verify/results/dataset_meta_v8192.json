@@ -1,0 +1,9 @@
+{
+  "vocab_size": 8192,
+  "eos_token_id": 1,
+  "tokenizer_sha256_prefix": "a6c55cdd7c8b5cb9",
+  "train_tokens": 135029481,
+  "validation_tokens": 281968,
+  "test_tokens": 322394,
+  "created_sec": 317.15
+}
