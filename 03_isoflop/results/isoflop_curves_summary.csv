@@ -1,0 +1,4 @@
+budget_id,C_target_proxy,val_selected_tag,val_selected_N,val_selected_D,val_selected_val_loss,val_selected_val_ppl,val_selected_heldout_test_loss,val_selected_heldout_test_ppl,matches_heldout_test_min,parabola_val_p2,parabola_val_p1,parabola_val_p0,parabola_val_r2,parabola_val_N_opt,parabola_val_D_opt,parabola_val_D_over_N
+C1,160000000000000.0,M05_1.01M,1008576,26443776,4.54891,94.529,4.55179,94.802,True,1.224723,-14.881493,49.751165,0.99981,1189738.0,22413899.0,18.84
+C2,360000000000000.0,M07_2.23M,2234560,26853376,4.26229,70.972,4.27753,72.062,True,1.120056,-14.023551,48.157634,0.99584,1820550.0,32957074.0,18.1
+C3,800000000000000.0,M08_2.90M,2902656,45932544,3.94433,51.642,3.93309,51.065,True,1.094983,-14.172936,49.827811,0.99714,2963185.9,44996614.0,15.19
