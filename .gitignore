@@ -1,1 +1,4 @@
 03_isoflop/checkpoints/
+__pycache__/
+*.pyc
+
