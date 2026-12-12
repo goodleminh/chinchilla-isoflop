@@ -4,25 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thực nghiệm Quy luật Mở rộng IsoFLOP — Hoffmann et al. (2022)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap header-row">
-      <div>
+      <div class="header-main">
         <div class="header-sub">HOFFMANN ET AL. (NEURIPS 2022) — APPROACH 2: ISOFLOP PROFILES • WIKITEXT-103</div>
         <h1 class="header-title">Thực nghiệm Phân bổ Tính toán Tối ưu cho Mô hình Ngôn ngữ</h1>
+      </div>
+      <div class="header-meta" aria-label="Thông tin nhóm thực hiện">
+        <div class="meta-pill">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>Nguyễn Bá Nam &amp; Lê Minh</span>
+        </div>
+        <div class="meta-sub">Khoa CNTT • ĐH Bách khoa Đà Nẵng • Tesla T4</div>
       </div>
     </div>
   </header>
 
   <nav class="nav-bar" aria-label="Điều hướng chính">
     <div class="wrap nav-list">
-      <button type="button" class="nav-btn active" data-tab="tab-overview">Tổng quan kết quả</button>
-      <button type="button" class="nav-btn" data-tab="tab-figures">Biểu đồ thực nghiệm</button>
-      <button type="button" class="nav-btn" data-tab="tab-tables">Bảng số liệu 18 cấu hình</button>
-      <button type="button" class="nav-btn" data-tab="tab-inference">Thực nghiệm suy luận</button>
+      <button type="button" class="nav-btn active" data-tab="tab-overview">
+        <span class="nav-idx">01</span>
+        <span>Tổng quan kết quả</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tab-figures">
+        <span class="nav-idx">02</span>
+        <span>Biểu đồ thực nghiệm</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tab-tables">
+        <span class="nav-idx">03</span>
+        <span>Bảng số liệu 18 cấu hình</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tab-inference">
+        <span class="nav-idx">04</span>
+        <span>Thực nghiệm suy luận</span>
+      </button>
     </div>
   </nav>
 
@@ -34,25 +56,47 @@
     <section id="tab-overview" class="tab-page active">
       <div class="stat-grid">
         <div class="stat-box">
+          <div class="stat-kicker">QUY MÔ THỰC NGHIỆM</div>
           <div class="stat-num">18</div>
           <div class="stat-label">Lượt huấn luyện chính (3 ngân sách × 6 mô hình)</div>
         </div>
         <div class="stat-box">
+          <div class="stat-kicker">CHỈ SỐ THAM SỐ N_opt ∝ Cᵃ</div>
           <div class="stat-num">a = 0.5669</div>
-          <div class="stat-label">Hệ số mở rộng tham số (±0.0247)</div>
+          <div class="stat-label">Hệ số mở rộng tham số (±0.0247 • R² = 0.9981)</div>
         </div>
         <div class="stat-box">
+          <div class="stat-kicker">CHỈ SỐ DỮ LIỆU D_opt ∝ Cᵇ</div>
           <div class="stat-num">b = 0.4331</div>
-          <div class="stat-label">Hệ số mở rộng dữ liệu (±0.0247)</div>
+          <div class="stat-label">Hệ số mở rộng dữ liệu (±0.0247 • R² = 0.9968)</div>
         </div>
         <div class="stat-box">
+          <div class="stat-kicker">CÂN BẰNG DỮ LIỆU / THAM SỐ</div>
           <div class="stat-num">15.2 – 18.8</div>
           <div class="stat-label">Tỷ lệ D / N tại đỉnh tối ưu (token/tham số)</div>
         </div>
       </div>
 
+      <div class="benchmark-strip" aria-label="Đối chiếu lý thuyết mở rộng">
+        <div class="bench-item bench-ours">
+          <div class="bench-head">Thực nghiệm của nhóm (2026)</div>
+          <div class="bench-vals">a = 0.5669 · b = 0.4331 · D/N = 15.2–18.8</div>
+        </div>
+        <div class="bench-item">
+          <div class="bench-head">Chinchilla (Hoffmann et al., 2022)</div>
+          <div class="bench-vals">a = 0.49 · b = 0.51 · D/N ≈ 20</div>
+        </div>
+        <div class="bench-item">
+          <div class="bench-head">Kaplan et al. (OpenAI, 2020)</div>
+          <div class="bench-vals">a = 0.73 · b = 0.27 · Thiên về tăng tham số</div>
+        </div>
+      </div>
+
       <div class="card">
-        <h2 class="card-title">Tổng hợp 3 mặt cắt đồng ngân sách IsoFLOP (★ đánh dấu 3 mô hình tối ưu thực đo)</h2>
+        <div class="card-head">
+          <h2 class="card-title no-margin">Tổng hợp 3 mặt cắt đồng ngân sách IsoFLOP</h2>
+          <span class="card-badge">★ Đánh dấu 3 mô hình tối ưu thực đo</span>
+        </div>
         <div class="table-wrap">
           <table class="clean-table">
             <thead>
@@ -98,9 +142,11 @@
           <span id="active-figure-caption">Hình 03: Ba đường cong IsoFLOP hình chữ U và hồi quy tuyến tính hệ số mở rộng (a, b)</span>
           <span class="click-hint">Bấm vào ảnh để phóng to ảnh gốc ở tab mới</span>
         </div>
-        <a id="figure-anchor" class="figure-link-wrap" href="/plots/03_isoflop_profiles_and_scaling_laws.png" target="_blank" rel="noopener">
-          <img id="active-figure-img" class="raw-plot-img" src="/plots/03_isoflop_profiles_and_scaling_laws.png" alt="Biểu đồ thực nghiệm gốc xuất từ Google Colab" />
-        </a>
+        <div class="figure-stage">
+          <a id="figure-anchor" class="figure-link-wrap" href="/plots/03_isoflop_profiles_and_scaling_laws.png" target="_blank" rel="noopener">
+            <img id="active-figure-img" class="raw-plot-img" src="/plots/03_isoflop_profiles_and_scaling_laws.png" alt="Biểu đồ thực nghiệm gốc xuất từ Google Colab" />
+          </a>
+        </div>
       </div>
     </section>
 
@@ -119,7 +165,10 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title" id="runs-table-heading">Kết quả thực đo tại ngân sách C3 = 8.00 × 10¹⁴ FLOPs</h2>
+        <div class="card-head">
+          <h2 class="card-title no-margin" id="runs-table-heading">Kết quả thực đo tại ngân sách C3 = 8.00 × 10¹⁴ FLOPs</h2>
+          <span class="card-badge">Dữ liệu thực đo • WikiText-103</span>
+        </div>
         <div class="table-wrap">
           <table class="clean-table">
             <thead id="runs-thead"></thead>
@@ -133,8 +182,8 @@
          TRANG 4: THỰC NGHIỆM SUY LUẬN (3 CHẾ ĐỘ TÁCH BIỆT)
          =================================================================== -->
     <section id="tab-inference" class="tab-page">
-      <div class="bar-between">
-        <div class="btn-group" id="inference-mode-selector">
+      <div class="bar-between mode-bar">
+        <div class="btn-group mode-segmented" id="inference-mode-selector">
           <button type="button" class="filter-btn active" data-imode="mode-next">1. Dự đoán token tiếp theo</button>
           <button type="button" class="filter-btn" data-imode="mode-arena">2. Đấu trường mô hình</button>
           <button type="button" class="filter-btn" data-imode="mode-eval">3. Đánh giá văn bản</button>
@@ -158,17 +207,23 @@
           </div>
 
           <div class="bilingual-stack">
-            <div>
+            <div class="input-panel">
               <div class="label-flex">
-                <label class="input-label" for="nt-vi-input">Ô nhập Tiếng Việt (gõ Tiếng Việt để tự động dịch sang Tiếng Anh bên dưới)</label>
+                <label class="input-label" for="nt-vi-input">
+                  <span class="lang-tag">VI</span>
+                  <span>Ô nhập Tiếng Việt (gõ Tiếng Việt để tự động dịch sang Tiếng Anh bên dưới)</span>
+                </label>
                 <span class="trans-status" id="nt-trans-status"></span>
               </div>
               <input type="text" id="nt-vi-input" class="text-input-lg" placeholder="Ví dụ: Tàu chiến bọc thép là một loại tàu chạy bằng hơi nước..." spellcheck="false" />
             </div>
 
-            <div>
+            <div class="input-panel">
               <div class="label-flex">
-                <label class="input-label" for="nt-en-input">Văn bản Tiếng Anh đầu vào (có thể nhập từ 1 từ, dự đoán tự động tức thì)</label>
+                <label class="input-label" for="nt-en-input">
+                  <span class="lang-tag lang-tag-dark">EN</span>
+                  <span>Văn bản Tiếng Anh đầu vào (có thể nhập từ 1 từ, dự đoán tự động tức thì)</span>
+                </label>
                 <div class="mini-actions">
                   <button type="button" id="nt-undo-btn" class="small-btn" disabled>Lùi 1 token</button>
                   <button type="button" id="nt-clear-btn" class="small-btn">Xóa trắng</button>
@@ -223,20 +278,28 @@
           </div>
 
           <div class="bilingual-stack">
-            <div>
+            <div class="input-panel">
               <div class="label-flex">
-                <label class="input-label" for="ma-vi-input">Ô nhập đoạn văn Tiếng Việt (tự động dịch sang ô Tiếng Anh bên dưới)</label>
+                <label class="input-label" for="ma-vi-input">
+                  <span class="lang-tag">VI</span>
+                  <span>Ô nhập đoạn văn Tiếng Việt (tự động dịch sang ô Tiếng Anh bên dưới)</span>
+                </label>
                 <span class="trans-status" id="ma-trans-status"></span>
               </div>
               <textarea id="ma-vi-input" class="textarea-lg" rows="2" placeholder="Nhập câu hoặc đoạn văn tiếng Việt để dịch tự động sang tiếng Anh..." spellcheck="false"></textarea>
             </div>
 
-            <div class="prompt-row">
-              <div>
-                <label class="input-label" for="ma-en-input">Đoạn văn Tiếng Anh đưa vào các mô hình</label>
-                <textarea id="ma-en-input" class="textarea-lg" rows="2" spellcheck="false"></textarea>
+            <div class="input-panel">
+              <div class="prompt-row">
+                <div>
+                  <label class="input-label" for="ma-en-input">
+                    <span class="lang-tag lang-tag-dark">EN</span>
+                    <span>Đoạn văn Tiếng Anh đưa vào các mô hình</span>
+                  </label>
+                  <textarea id="ma-en-input" class="textarea-lg" rows="2" spellcheck="false"></textarea>
+                </div>
+                <button type="button" id="ma-run-btn" class="submit-btn-lg">Chạy so sánh</button>
               </div>
-              <button type="button" id="ma-run-btn" class="submit-btn-lg">Chạy so sánh</button>
             </div>
           </div>
         </div>
@@ -283,20 +346,28 @@
           </div>
 
           <div class="bilingual-stack">
-            <div>
+            <div class="input-panel">
               <div class="label-flex">
-                <label class="input-label" for="te-vi-input">Ô nhập / dán đoạn văn Tiếng Việt (tự động dịch sang Tiếng Anh bên dưới)</label>
+                <label class="input-label" for="te-vi-input">
+                  <span class="lang-tag">VI</span>
+                  <span>Ô nhập / dán đoạn văn Tiếng Việt (tự động dịch sang Tiếng Anh bên dưới)</span>
+                </label>
                 <span class="trans-status" id="te-trans-status"></span>
               </div>
               <textarea id="te-vi-input" class="textarea-lg" rows="2" placeholder="Nhập hoặc dán đoạn văn tiếng Việt tại đây để dịch tự động sang tiếng Anh..." spellcheck="false"></textarea>
             </div>
 
-            <div class="prompt-row prompt-row-top">
-              <div>
-                <label class="input-label" for="te-en-input">Đoạn văn Tiếng Anh cần chấm điểm từng token</label>
-                <textarea id="te-en-input" class="textarea-lg" rows="2" spellcheck="false"></textarea>
+            <div class="input-panel">
+              <div class="prompt-row prompt-row-top">
+                <div>
+                  <label class="input-label" for="te-en-input">
+                    <span class="lang-tag lang-tag-dark">EN</span>
+                    <span>Đoạn văn Tiếng Anh cần chấm điểm từng token</span>
+                  </label>
+                  <textarea id="te-en-input" class="textarea-lg" rows="2" spellcheck="false"></textarea>
+                </div>
+                <button type="button" id="te-run-btn" class="submit-btn-lg">Chấm điểm văn bản</button>
               </div>
-              <button type="button" id="te-run-btn" class="submit-btn-lg">Chấm điểm văn bản</button>
             </div>
           </div>
         </div>
